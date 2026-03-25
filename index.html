@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nepal GenZ Inquiry Commission Report — 2082</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #c0392b;
+    --deep-red: #8B0000;
+    --gold: #c9a84c;
+    --light-gold: #f5e6b2;
+    --ink: #1a1208;
+    --parchment: #faf6ed;
+    --warm-white: #fffdf7;
+    --grey: #6b6050;
+    --light-grey: #e8e0d4;
+    --section-bg: #f2ece0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--ink);
+    color: var(--warm-white);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(192,57,43,0.04) 40px,
+      rgba(192,57,43,0.04) 41px
+    );
+  }
+  .hero-accent {
+    background: var(--crimson);
+    height: 5px;
+    width: 100%;
+  }
+  .hero-content {
+    position: relative;
+    padding: 36px 20px 32px;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.05);
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+
+  /* ─── NAV ─── */
+  .nav-strip {
+    background: var(--deep-red);
+    padding: 0 4px;
+    display: flex;
+    overflow-x: auto;
+    gap: 2px;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    padding: 10px 14px;
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .nav-btn.active, .nav-btn:active {
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-header {
+    background: var(--warm-white);
+    border-bottom: 3px solid var(--crimson);
+    padding: 24px 20px 18px;
+  }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--crimson);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .section-body { padding: 20px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--light-grey);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--gold);
+  }
+  .card.red { border-left-color: var(--crimson); }
+  .card.dark {
+    background: var(--ink);
+    color: var(--warm-white);
+    border: none;
+    border-left: 4px solid var(--gold);
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .card.dark h3 { color: var(--gold); }
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--grey);
+  }
+  .card.dark p, .card.dark li { color: rgba(255,255,255,0.8); }
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .card ul li {
+    padding: 5px 0 5px 16px;
+    position: relative;
+    border-bottom: 1px solid var(--light-grey);
+  }
+  .card.dark ul li { border-bottom-color: rgba(255,255,255,0.1); }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--crimson);
+    font-size: 12px;
+  }
+  .card.dark ul li::before { color: var(--gold); }
+
+  /* ─── TIMELINE ─── */
+  .timeline { padding: 0; }
+  .timeline-item {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 22px;
+    position: relative;
+  }
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    left: 17px; top: 34px; bottom: 0;
+    width: 2px;
+    background: var(--light-grey);
+  }
+  .timeline-item:last-child::after { display: none; }
+  .timeline-dot {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-dot.gold { background: var(--gold); color: var(--ink); }
+  .timeline-content {
+    flex: 1;
+    padding-top: 6px;
+  }
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--crimson);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .timeline-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--grey);
+  }
+  .timeline-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  /* ─── DATA TABLE ─── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .data-table th {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--light-grey);
+    color: var(--grey);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: var(--section-bg); }
+  .data-table .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--crimson);
+  }
+
+  /* ─── QUOTE ─── */
+  .blockquote {
+    border-left: 4px solid var(--gold);
+    background: var(--section-bg);
+    padding: 16px 18px;
+    margin: 14px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .blockquote p {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--grey);
+    line-height: 1.65;
+    margin-bottom: 6px;
+  }
+  .blockquote cite {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--crimson);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .badge-red { background: #fdecea; color: var(--crimson); }
+  .badge-gold { background: var(--light-gold); color: #8a6c1a; }
+  .badge-dark { background: var(--ink); color: var(--gold); }
+
+  /* ─── ACCORDION ─── */
+  .accordion { margin-bottom: 10px; }
+  .acc-header {
+    background: #fff;
+    border: 1px solid var(--light-grey);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: background 0.2s;
+  }
+  .acc-header.open { border-radius: 8px 8px 0 0; background: var(--section-bg); }
+  .acc-header-text {
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+  }
+  .acc-icon {
+    color: var(--crimson);
+    font-size: 18px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .acc-header.open .acc-icon { transform: rotate(45deg); }
+  .acc-body {
+    display: none;
+    background: #fff;
+    border: 1px solid var(--light-grey);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 16px;
+  }
+  .acc-body.open { display: block; }
+  .acc-body p, .acc-body li {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--grey);
+    margin-bottom: 8px;
+  }
+  .acc-body ul {
+    list-style: none;
+    padding: 0;
+  }
+  .acc-body ul li {
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .acc-body ul li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--crimson), transparent);
+    margin: 18px 0;
+    opacity: 0.3;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--grey);
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--light-grey);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--crimson);
+    border-radius: 100px;
+    transition: width 0.6s ease;
+  }
+  .progress-fill.gold { background: var(--gold); }
+
+  /* ─── MAP PROVINCES ─── */
+  .province-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .province-card {
+    background: #fff;
+    border: 1px solid var(--light-grey);
+    border-radius: 8px;
+    padding: 14px;
+    border-top: 3px solid var(--gold);
+  }
+  .province-card.has-data { border-top-color: var(--crimson); }
+  .province-name {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .province-districts {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--grey);
+  }
+
+  /* ─── RECOMMENDATION ITEM ─── */
+  .rec-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--light-grey);
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .rec-num {
+    width: 28px; height: 28px;
+    background: var(--crimson);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .rec-num.gold { background: var(--gold); color: var(--ink); }
+  .rec-content {
+    flex: 1;
+  }
+  .rec-sector {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--crimson);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+  .rec-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--grey);
+  }
+
+  /* ─── SECTION INTRO TEXT ─── */
+  .intro-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #4a3f30;
+    margin-bottom: 16px;
+  }
+
+  .highlight-box {
+    background: var(--light-gold);
+    border: 1px solid #d4b44a;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .highlight-box p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #5c4a00;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <div class="hero-label">Government of Nepal · Official Report</div>
+    <h1>GenZ Protest<br><span>Inquiry Commission</span><br>Report 2082</h1>
+    <div class="hero-sub">Inquiry Commission Report on Events of Bhadra 23 & 24, 2082<br>(September 8–9, 2025)</div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <span class="stat-num">76</span>
+        <span class="stat-label">Deaths</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">2,522</span>
+        <span class="stat-label">Injured</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">Rs.85B</span>
+        <span class="stat-label">Damage</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-strip" id="navStrip">
+  <button class="nav-btn active" onclick="showSection('preface')">Preface</button>
+  <button class="nav-btn" onclick="showSection('background')">Background</button>
+  <button class="nav-btn" onclick="showSection('commission')">Commission</button>
+  <button class="nav-btn" onclick="showSection('events')">Events</button>
+  <button class="nav-btn" onclick="showSection('casualties')">Casualties</button>
+  <button class="nav-btn" onclick="showSection('evidence')">Evidence</button>
+  <button class="nav-btn" onclick="showSection('provinces')">Provinces</button>
+  <button class="nav-btn" onclick="showSection('findings')">Findings</button>
+  <button class="nav-btn" onclick="showSection('recommendations')">Reforms</button>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: PREFACE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section active" id="sec-preface">
+  <div class="section-header">
+    <div class="section-number">Foreword</div>
+    <div class="section-title">Preface by the Commission</div>
+  </div>
+  <div class="section-body">
+    <p class="intro-text">Since the end of the Rana autocracy in 2007 BS (1950 AD), Nepal has been through repeated political upheavals. After the establishment of democracy, 22 governments were formed before 2046 BS. The reinstatement of democracy in 2047 BS, the Maoist armed insurgency in 2052 BS, and the mass people's movement of 2062/2063 BS brought an end to the 238-year-old monarchy. Nepal became a Federal Democratic Republic.</p>
+
+    <div class="card">
+      <h3>Political Context</h3>
+      <p>From 2046 BS to the present — a period of 35 years — 30 governments have been formed. During this period, economic development made some progress, but hoped-for success could not be achieved. Recurring faces in power, lack of long-term implementation plans, widespread corruption, inequality in resource distribution, and the resulting lack of employment opportunities led to an increase in youth emigration abroad.</p>
+    </div>
+
+    <div class="card red">
+      <h3>Root Causes of Discontent</h3>
+      <ul>
+        <li>Nepal remains classified as an underdeveloped country on the world map</li>
+        <li>Political interference in all sectors of public life</li>
+        <li>Ineffective public service delivery</li>
+        <li>Widespread corruption at every level</li>
+        <li>Educated unemployment on the rise</li>
+        <li>A massive gap between the haves and have-nots</li>
+        <li>Unnatural lifestyles of a select few</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box">
+      <p><strong>Immediate Trigger:</strong> On Miti 2082/5/19, the Government of Nepal issued a decision to impose a ban on social media platforms. In response to this decision — and against the broader social distortions and misgovernance — the GenZ generation called for a protest on Bhadra 23, 2082.</p>
+    </div>
+
+    <div class="card">
+      <h3>Commission Mandate</h3>
+      <p>To investigate the events of Bhadra 23 and 24, and the resulting human and physical damage, the Government of Nepal formed an Inquiry Commission on 2082/06/05. Work commenced on 2082/06/09. The commission was initially given a three-month mandate, which was extended — first by one month on 2082/09/03, then by 20 days on 2082/10/08, and finally by 25 days on 2082/10/26.</p>
+    </div>
+
+    <div class="card dark">
+      <h3>Key Findings (Summary)</h3>
+      <ul>
+        <li>The immediate cause of the Bhadra 23 protest was the government's social media ban</li>
+        <li>The root cause was deeply entrenched corruption and misgovernance</li>
+        <li>The violence of Bhadra 24 was NOT carried out by the GenZ generation</li>
+        <li>Criminals and looter groups took advantage of weakened security to commit arson, looting, and vandalism</li>
+        <li>76 deaths total; 2,522 injured; ~Rs. 85 billion in physical damage</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: BACKGROUND -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-background">
+  <div class="section-header">
+    <div class="section-number">Chapter 1</div>
+    <div class="section-title">Background & GenZ Movement</div>
+  </div>
+  <div class="section-body">
+    <p class="intro-text">The GenZ movement in Nepal was inspired by global youth-led protest movements, particularly the one in Bangladesh. Young Nepalis, deeply frustrated by decades of corruption, unemployment, and political dysfunction, mobilized rapidly through social media platforms.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Historical Context</div>
+          <div class="timeline-title">Nepal's Democratic Journey</div>
+          <div class="timeline-text">From 1950 to 2025, Nepal transitioned from the Rana autocracy through parliamentary democracy, the royal coup, Maoist insurgency, and finally became a Federal Democratic Republic in 2008 AD. In 35 years, 30 governments changed — yet systemic corruption and poverty persisted.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Mid 2025 — Global Inspiration</div>
+          <div class="timeline-title">Bangladesh Movement Inspires Nepal</div>
+          <div class="timeline-text">Bangladesh's GenZ-led movement, which successfully toppled the Sheikh Hasina government, inspired Nepali youth. The GenZ generation, skilled in technology and social media, began organizing against Nepal's systemic failures.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot gold">3</div>
+        <div class="timeline-content">
+          <div class="timeline-date">2082/5/19 (Aug 2025)</div>
+          <div class="timeline-title">Social Media Ban — The Trigger</div>
+          <div class="timeline-text">The Government of Nepal announced a ban on social media platforms. This decision — seen as suppressing free speech and eliminating a key source of livelihood for many youth — became the immediate trigger for the protests.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Bhadra 23, 2082 (Sept 8, 2025)</div>
+          <div class="timeline-title">The Protest Begins at Maitighar</div>
+          <div class="timeline-text">A demonstration starting at Maitighar, Kathmandu, and marching toward the Federal Parliament building at New Baneswhar. Police used water cannons but the crowd grew more agitated. Protesters threw stones at police. Police responded with force — rubber bullets, tear gas, and ultimately live ammunition. 17 youth died on the day itself; 12 more from injuries in subsequent days.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">5</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Bhadra 24, 2082 (Sept 9, 2025)</div>
+          <div class="timeline-title">Violence Spreads Nationwide</div>
+          <div class="timeline-text">The following day, violent activities spread across the country — including arson, vandalism, looting, and attacks on government offices, courts, political party offices, police posts, and private businesses. Singha Durbar (government secretariat), Supreme Court, President's residence, and Prime Minister's residence were all targeted.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot gold">6</div>
+        <div class="timeline-content">
+          <div class="timeline-date">Aftermath</div>
+          <div class="timeline-title">Parliament Dissolved</div>
+          <div class="timeline-text">As a result of these events, it was not just the government that fell — the House of Representatives itself was dissolved, creating an extraordinary political situation in Nepal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: COMMISSION -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-commission">
+  <div class="section-header">
+    <div class="section-number">Chapter 2</div>
+    <div class="section-title">Inquiry Commission — Structure & Methods</div>
+  </div>
+  <div class="section-body">
+
+    <div class="card">
+      <h3>Formation of the Commission</h3>
+      <p>The Nepal Government constituted the Inquiry Commission on <strong>2082/06/05</strong> as per the Inquiry Commission Act, 2026 BS. Work officially commenced on <strong>2082/06/09</strong>. The Commission established its office at the former Prime Minister's and Council of Ministers' office.</p>
+    </div>
+
+    <div class="card">
+      <h3>Commission's Mandate (Jurisdiction)</h3>
+      <ul>
+        <li>Investigate the factual events of Bhadra 23 and 24, 2082</li>
+        <li>Document human casualties and injuries</li>
+        <li>Assess physical and property damage</li>
+        <li>Identify those responsible for the violence</li>
+        <li>Provide recommendations to prevent recurrence</li>
+        <li>Collect and analyze digital, CCTV, and BTS data</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-dark">Investigation Methods Used</div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Field Visits & On-site Observation</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>Commission chair and members personally conducted field visits and interviews in <strong>13 districts</strong> that suffered the most damage. Local-level observations, evidence collection, and interaction with witnesses were conducted.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Statements & Incident Descriptions</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>Formal written statements and depositions were collected from: political figures, civil servants, Nepal Army officials, Nepal Police, Armed Police Force, protest organizers, medical doctors, eyewitnesses, injured persons, and families of the deceased.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Stakeholder Consultations</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>Discussions held with business organizations including FNCCI and CNI, regarding investment promotion. Expert consultations conducted on security, governance, and legal matters.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Digital Evidence Collection</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>Collection and analysis of CCTV footage, audio/video recordings from media and social media, CDR (Call Detail Records), and BTS (Base Transceiver Station) data from telecom providers to identify individuals present at protest sites.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Public Announcement for Information</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>The Commission issued public notices inviting citizens, organizations, and individuals to submit information, evidence, complaints, and grievances related to the events. Written requests were also sent to government and private agencies.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Commission Limitations</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>The Commission acknowledges that its investigations were limited by time, staff capacity, and geographic reach. The violence of Bhadra 24 spread across the entire country — far beyond what the Commission could fully cover within its mandate period. Comprehensive investigation of all areas was therefore not possible.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: EVENTS -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-events">
+  <div class="section-header">
+    <div class="section-number">Chapter Analysis</div>
+    <div class="section-title">What Happened — Day by Day</div>
+  </div>
+  <div class="section-body">
+
+    <div class="badge badge-red">Bhadra 23 — September 8, 2025</div>
+
+    <div class="card">
+      <h3>Morning: March from Maitighar</h3>
+      <p>Around 8:30 AM, protesters assembled at Maitighar, Kathmandu. The crowd marched toward the Federal Parliament building in New Baneswhar. Before reaching it, police blocked the march with barricades near the Everest Hotel.</p>
+    </div>
+
+    <div class="card red">
+      <h3>The Confrontation Escalates</h3>
+      <p>Police deployed water cannons — but had only ONE water cannon vehicle available, which lasted just 3 minutes before running dry. The ineffective water cannon response agitated the crowd further. Protesters began throwing stones, bricks, and rods at security forces. Some carried homemade weapons like slingshots and axes.</p>
+    </div>
+
+    <div class="card">
+      <h3>Around 100 Motorcyclists Agitate the Crowd</h3>
+      <p>At approximately 12:00 noon, about 100 motorcycles arrived from Chabahil, Gaushala, and other areas toward Baneswhar — revving engines and creating noise that further incited the crowd, making the situation increasingly aggressive.</p>
+    </div>
+
+    <div class="card red">
+      <h3>Curfew Imposed at 12:30 PM</h3>
+      <p>The Chief District Officer of Kathmandu issued a curfew order effective from 12:30 PM. However, a small megaphone was used for announcements — wholly ineffective for a crowd of thousands. Many protesters were attending a protest for the first time in their lives and did not even know what a curfew meant. Casualties began before the curfew order even went into effect, as CCTV evidence shows a student arriving at Civil Hospital with injuries at 12:07 PM — 23 minutes before the curfew.</p>
+    </div>
+
+    <div class="card dark">
+      <h3>Parliament Building Breached</h3>
+      <p>Approximately 500 protesters breached the Federal Parliament compound — breaking through 401+ wall points, setting gates on fire, capturing sentry posts. Police responded with lathi (baton) charges, tear gas, rubber bullets, and ultimately live ammunition. The Commission found that <strong>live fire was used before curfew was declared</strong>, contradicting official police claims of a 12:15 PM first fire.</p>
+    </div>
+
+    <div class="blockquote">
+      <p>"We fired only aerial shots and did not fire directly at the crowd." — Testimony of a Special Task Force commander</p>
+      <cite>Contradicted by forensic evidence showing upper-body gunshot wounds in most fatalities</cite>
+    </div>
+
+    <div class="blockquote">
+      <p>"I gave an oral order to fire rubber bullets below the knee, but I did not give an order for lethal (live) force." — Kathmandu Chief District Officer's statement before the Commission</p>
+      <cite>Commission found this statement inconsistent with available evidence</cite>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-red">Bhadra 24 — September 9, 2025</div>
+
+    <div class="card red">
+      <h3>Violence Spreads Across Nepal</h3>
+      <p>Spontaneously — not organized by the GenZ movement — people from all age groups took to the streets in solidarity with victims of Bhadra 23. However, persons with criminal tendencies exploited the weak security situation. Alongside genuine protesters, looter gangs committed:</p>
+      <ul>
+        <li>Arson at government offices, courts, police posts</li>
+        <li>Burning of political party offices</li>
+        <li>Attacks on Singha Durbar (government secretariat)</li>
+        <li>Attacks on the Supreme Court</li>
+        <li>Attacks on Shital Niwas (President's residence)</li>
+        <li>Attacks on Baluwatar (Prime Minister's residence)</li>
+        <li>Looting and vandalism of private businesses</li>
+        <li>Theft and arson at banks and financial institutions</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Force Used — Ammunition Summary</h3>
+      <table class="data-table">
+        <tr><th>Type</th><th>Rounds</th></tr>
+        <tr><td>Live (metal) bullets</td><td class="num">52</td></tr>
+        <tr><td>Rubber bullets</td><td class="num">417</td></tr>
+        <tr><td>Blank rounds</td><td class="num">117</td></tr>
+        <tr><td>Tear gas shells</td><td class="num">1,017</td></tr>
+      </table>
+      <p style="font-size:12px;color:var(--grey);font-style:italic;">Police force deployed in Kathmandu Valley: approximately 4,000 personnel</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: CASUALTIES -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-casualties">
+  <div class="section-header">
+    <div class="section-number">Chapter 4</div>
+    <div class="section-title">Human & Physical Casualties</div>
+  </div>
+  <div class="section-body">
+
+    <div class="badge badge-dark">Human Losses</div>
+
+    <div class="card dark">
+      <h3>Total Deaths: 76</h3>
+      <ul>
+        <li>42 killed by security forces' gunfire</li>
+        <li>3 police officers killed by protesters' attacks</li>
+        <li>Remaining deaths occurred during looting incidents</li>
+        <li>17 died on Bhadra 23 at the protest site itself</li>
+        <li>12 more succumbed to their injuries in the following days</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Injured: 2,522 persons</h3>
+      <p>The total injured count of 2,522 includes both civilians and security personnel. Many sustained gunshot wounds to the upper body — forensic evidence inconsistent with "aerial fire only" claims by police. Some victims were still receiving treatment at hospitals at the time of the Commission's report.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="badge badge-red">Use of Force Analysis</div>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Deaths from security gunfire</span><span>42/76 — 55%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Upper body gunshot wounds (fatalities)</span><span>Majority</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Non-lethal options available but underutilized</span><span>Critical finding</span></div>
+      <div class="progress-bar"><div class="progress-fill gold" style="width:90%"></div></div>
+    </div>
+
+    <div class="card red">
+      <h3>Excessive Force — Commission Finding</h3>
+      <p>The Commission found evidence of <strong>indiscriminate use of force (Indiscriminate Firing)</strong>. Examples include:</p>
+      <ul>
+        <li>A bullet hitting a person inside Himalayan Java café near Baneswhar Chowk — injuring the café operator in the neck, requiring 2 months of treatment</li>
+        <li>A bullet entering the 4th-floor office of an education center at Baneswhar Chowk, leaving marks in a cabinet</li>
+        <li>Gunfire reaching inside Arabica Café nearby</li>
+        <li>A rescuer attempting to help an injured person was shot and killed</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Non-Lethal Options Were Insufficient</h3>
+      <p>The Commission found that modern non-lethal crowd control equipment — pepper spray, baton launchers, slippery foam, sticky foam, tasers, sponge rounds — was largely absent. Government and security officials had not given timely attention to procuring these items. Tear gas supplies were also inadequate, and some canisters had expired.</p>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-dark">Physical & Property Damage</div>
+
+    <div class="card dark">
+      <h3>Estimated Physical Damage: Rs. ~85 Billion</h3>
+      <p>Damage to government buildings, infrastructure, courts, police stations, private businesses, banks, vehicles, political offices, and public utilities across 13 severely affected districts — and beyond.</p>
+    </div>
+
+    <div class="card">
+      <h3>Digital Evidence Collected</h3>
+      <table class="data-table">
+        <tr><th>Source</th><th>CCTV</th><th>Videos</th><th>Screenshots</th></tr>
+        <tr><td>Metro Police Office</td><td class="num">225</td><td class="num">39</td><td class="num">69</td></tr>
+        <tr><td>Casino Pride</td><td class="num">185</td><td class="num">8</td><td class="num">218</td></tr>
+        <tr><td>Dream Group</td><td class="num">35</td><td class="num">114</td><td class="num">200</td></tr>
+        <tr><td>Maulakali Cable Car</td><td class="num">60</td><td class="num">27</td><td class="num">72</td></tr>
+        <tr><td>DAO Kaski</td><td class="num">48</td><td class="num">1</td><td class="num">5</td></tr>
+        <tr><td>Home Ministry</td><td class="num">9</td><td class="num">1</td><td class="num">4</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: EVIDENCE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-evidence">
+  <div class="section-header">
+    <div class="section-number">Chapter 10</div>
+    <div class="section-title">Evidence & Testimonies</div>
+  </div>
+  <div class="section-body">
+
+    <div class="card">
+      <h3>Key Testimony: Police & Security Forces</h3>
+      <p>Officers from Nepal Police, Armed Police Force (APF), and Nepal Army provided sworn statements. Key discrepancies were found between official accounts and physical/digital evidence. The Commission scrutinized these testimonies against CCTV footage, forensic reports, and witness accounts.</p>
+    </div>
+
+    <div class="blockquote">
+      <p>"The situation at the Federal Parliament building was beyond control. If security forces had not used force that day to protect the parliament, the building would certainly have been destroyed."</p>
+      <cite>Then-Inspector General of Police, Chandra Kuber Khapung</cite>
+    </div>
+
+    <div class="blockquote">
+      <p>"When I saw protesters entering the Parliament compound and beginning arson and vandalism, I contacted the operations commander directly and received an order for force — our team used tear gas and aerial fire only. We did NOT fire directly into the crowd."</p>
+      <cite>STF Commander, Federal Parliament Security Detail</cite>
+    </div>
+
+    <div class="card red">
+      <h3>Discrepancy: Aerial Fire vs. Forensic Evidence</h3>
+      <p>All security personnel maintained that only "aerial fire" was used. However, autopsies, forensic examinations, and post-mortem reports clearly show that the majority of fatalities died from gunshot wounds to the <strong>upper body</strong> — inconsistent with firing below the knee (as required by law) or aerial shots. The forensic evidence matches weapons used by security forces.</p>
+    </div>
+
+    <div class="card">
+      <h3>Protest Organizer Testimony</h3>
+      <p>Organizers from "Hami Nepal" including chairman Sudan Gurung testified that they attempted to calm the crowd on Bhadra 23 — even announcing cancellation of the protest — but a section of the crowd was beyond their control. The Commission confirmed that the protest crowd had moved outside organizer control well before the violence peaked.</p>
+    </div>
+
+    <div class="card">
+      <h3>BTS (Phone Tower) Data</h3>
+      <p>The Commission collected Call Detail Records (CDR) and Base Transceiver Station (BTS) data from telecom service providers. This data identifies which mobile devices were present at protest locations during specific time windows, and has been compiled in a separate BTS Report attached to the Commission's findings to assist future investigations in identifying individuals involved in violence.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ambulance Attack</h3>
+      <p>In a documented incident on Bhadra 23, an APF ambulance carrying doctors into the Parliament compound was stopped at the gate by protesters — who removed the medical personnel from the vehicle and set the ambulance on fire. This incident, among others, indicates that imminent threat to security personnel existed and cannot simply be denied.</p>
+    </div>
+
+    <div class="card dark">
+      <h3>Legal Provisions on Use of Force</h3>
+      <p>Under Section 6(1)(b) of the Local Administration Act 2028, when a crowd is violent and it becomes necessary to fire, the procedure requires: (1) clear warning to the crowd to disperse, (2) warning that firing will occur if they do not disperse, and (3) shooting below the knee. The Commission found that these graduated procedures were not adequately followed before resorting to live fire. The decision to use force was also inconsistent with minimum-force principles.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: PROVINCES -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-provinces">
+  <div class="section-header">
+    <div class="section-number">Chapters 6 & 7</div>
+    <div class="section-title">Province-wise Impact</div>
+  </div>
+  <div class="section-body">
+
+    <p class="intro-text">The events of Bhadra 23 and 24 were not confined to Kathmandu — they spread across 13 heavily affected districts in all 7 provinces. The Commission conducted field visits and collected incident reports from Chief District Officers across the country.</p>
+
+    <div class="province-grid">
+      <div class="province-card has-data">
+        <div class="province-name">Koshi Province</div>
+        <div class="province-districts">Morang · Sunsari · Jhapa</div>
+      </div>
+      <div class="province-card has-data">
+        <div class="province-name">Madhesh Province</div>
+        <div class="province-districts">Parsa · Dhanusha · Rautahat</div>
+      </div>
+      <div class="province-card has-data">
+        <div class="province-name">Bagmati Province</div>
+        <div class="province-districts">Kavrepalanchok · Chitwan · Makwanpur</div>
+      </div>
+      <div class="province-card has-data">
+        <div class="province-name">Gandaki Province</div>
+        <div class="province-districts">Tanahun · Kaski · Parbat</div>
+      </div>
+      <div class="province-card has-data">
+        <div class="province-name">Lumbini Province</div>
+        <div class="province-districts">Rupandehi · Banke · Bardaghat-Susta</div>
+      </div>
+      <div class="province-card has-data">
+        <div class="province-name">Karnali Province</div>
+        <div class="province-districts">Surkhet</div>
+      </div>
+      <div class="province-card has-data">
+        <div class="province-name">Sudurpashchim Province</div>
+        <div class="province-districts">Kanchanpur · Kailali</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card">
+      <h3>Notable District Events</h3>
+      <ul>
+        <li><strong>Kanchanpur:</strong> District jail prisoners escaped during the protests; indefinite curfew imposed; Nepal Army deployed under Local Administration Act Section 6(2)</li>
+        <li><strong>Kailali:</strong> Home minister's home district — significant damage described as "unimaginable"; security failure noted especially as prior event assessment was lacking</li>
+        <li><strong>Kaski (Pokhara):</strong> Security coordination meetings held, area domination patrols deployed</li>
+        <li><strong>Rupandehi (Butwal):</strong> Widespread vandalism; curfew imposed in multiple areas</li>
+        <li><strong>Banke (Kohalpur):</strong> Municipal office CCTV footage collected; mayor's private residence also damaged</li>
+      </ul>
+    </div>
+
+    <div class="card red">
+      <h3>District Security Committee Actions</h3>
+      <p>District Security Committees (DISECs) across all affected districts held emergency meetings on Bhadra 23 and 24. Common actions taken included:</p>
+      <ul>
+        <li>Curfew orders issued in affected areas</li>
+        <li>Joint coordination between Nepal Police, APF, NIA, and Nepal Army</li>
+        <li>Command posts established under CDO coordination</li>
+        <li>Requests for Nepal Army deployment under Section 6(2) of Local Administration Act</li>
+        <li>Indefinite curfew in the most severely affected districts</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: FINDINGS -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-findings">
+  <div class="section-header">
+    <div class="section-number">Commission Analysis</div>
+    <div class="section-title">Key Findings & Conclusions</div>
+  </div>
+  <div class="section-body">
+
+    <div class="badge badge-dark">Bhadra 23 — Findings</div>
+
+    <div class="card red">
+      <h3>Finding 1: Excessive Use of Force</h3>
+      <p>The Commission found that <strong>excessive use of force (Excessive Use of Force)</strong> was employed by security forces on Bhadra 23. Most fatalities sustained gunshot wounds to the upper body — inconsistent with legal requirements to shoot below the knee. INSAS rifles and SMGs were used more than rubber bullets, reversing proper priority order.</p>
+    </div>
+
+    <div class="card red">
+      <h3>Finding 2: Indiscriminate Firing</h3>
+      <p>Evidence confirms <strong>indiscriminate use of force (Indiscriminate Firing)</strong> by security personnel — with bullets reaching inside businesses and offices several floors above ground level and hundreds of meters from the confrontation sites. A rescuer trying to help an injured person was shot and killed.</p>
+    </div>
+
+    <div class="card">
+      <h3>Finding 3: Graduated Force Procedures Not Followed</h3>
+      <p>The Local Administration Act 2028 Section 6(1)(a) requires a sequential (graduated) escalation — persuasion → lathi charge → tear gas → water cannon → aerial fire → ground fire. The Commission found this sequence was not properly followed before lethal force was used. The megaphone warning was wholly inadequate for crowd size.</p>
+    </div>
+
+    <div class="card">
+      <h3>Finding 4: Immediate Cause — Social Media Ban</h3>
+      <p>The immediate trigger was the Government's decision to ban social media. However, the <strong>root cause</strong> was deeply embedded corruption and misgovernance — acknowledged by the Commission as the fundamental reason for public discontent.</p>
+    </div>
+
+    <div class="card dark">
+      <h3>Finding 5: Bhadra 24 Violence Not by GenZ</h3>
+      <p>The widespread violence and destruction of Bhadra 24 was <strong>NOT organized or carried out by the GenZ movement</strong>. Criminal elements and organized looting groups exploited the weakened security environment to commit arson, vandalism, and theft. However, the spontaneous spread of protest by youth and other age groups, mixed with criminal opportunists, created conditions of anarchy.</p>
+    </div>
+
+    <div class="card">
+      <h3>Finding 6: CDO's Role in Force Authorization</h3>
+      <p>The Kathmandu CDO's claim of giving only "an oral order for rubber bullets below the knee" was found inconsistent with available evidence. The Commission raised the unresolved legal question of whether, after curfew is declared, security officers can use ultimate force without fresh CDO authorization — finding that current law leaves this ambiguously interpreted by individual officers.</p>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-red">Systemic Failures Identified</div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Failure in Crowd Control Equipment</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>Only ONE water cannon vehicle was available — lasting just 3 minutes. Tear gas was insufficient in quantity and some canisters were expired. Modern non-lethal options (tasers, sponge rounds, sticky foam, etc.) were absent. Senior officials had failed to procure adequate crowd-control equipment in time.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Communication Failure</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>Hand-held megaphones were used to announce curfew to a crowd of thousands — wholly ineffective. Many first-time protesters did not even know what a curfew was. The lack of effective communication systems directly contributed to the casualty count.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-header-text">Negotiation Mechanisms Absent</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="acc-body">
+        <p>Field commanders had no effective mechanism (Mechanism) to defuse (Defuse) the situation through dialogue. Had field police commanders engaged with the protesting youth through conversation rather than force, the situation could have been largely normalized, the Commission observed.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION: RECOMMENDATIONS -->
+<!-- ═══════════════════════════════════════ -->
+<div class="section" id="sec-recommendations">
+  <div class="section-header">
+    <div class="section-number">Chapters 12–14</div>
+    <div class="section-title">Reform Recommendations</div>
+  </div>
+  <div class="section-body">
+
+    <p class="intro-text">The Commission presented sector-wise reform recommendations along with an implementation action plan. These are grouped by sector below:</p>
+
+    <div class="badge badge-dark">Security & Accountability</div>
+
+    <div class="rec-item">
+      <div class="rec-num">1</div>
+      <div class="rec-content">
+        <div class="rec-sector">Security Forces</div>
+        <div class="rec-text">Invest in and procure modern non-lethal crowd control equipment: pepper spray, baton launchers, slippery foam, sticky foam, immobilizing foam, tasers, and sponge rounds. Ensure adequate stock and maintenance.</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">2</div>
+      <div class="rec-content">
+        <div class="rec-sector">Legal Framework</div>
+        <div class="rec-text">Clarify the legal framework for force authorization — including who has authority to order live fire and under what explicit conditions, eliminating individual officers' discretionary interpretation of the Local Administration Act.</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">3</div>
+      <div class="rec-content">
+        <div class="rec-sector">Accountability</div>
+        <div class="rec-text">Initiate appropriate legal proceedings against those responsible for excessive and indiscriminate use of force on Bhadra 23. Violations of citizens' constitutional right to life (Article 16) must be addressed.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-dark">Governance & Anti-Corruption</div>
+
+    <div class="rec-item">
+      <div class="rec-num gold">4</div>
+      <div class="rec-content">
+        <div class="rec-sector">Anti-Corruption</div>
+        <div class="rec-text">Create a National Ethics Policy and launch a social campaign in which citizens, civil society, and honest politicians socially boycott the corrupt and refuse to vote for them.</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num gold">5</div>
+      <div class="rec-content">
+        <div class="rec-sector">Procurement</div>
+        <div class="rec-text">Define clear limits on Cabinet-level "policy decisions" — all procurement and contracts should be handled by designated officials with full accountability and legal framework to prevent ministerial-level corruption.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-dark">Parliament</div>
+
+    <div class="rec-item">
+      <div class="rec-num">6</div>
+      <div class="rec-content">
+        <div class="rec-sector">Parliament Reform</div>
+        <div class="rec-text">Reduce the size of parliament through constituency restructuring. MPs should be barred from becoming ministers — their sole role should be legislation. Introduce mandatory training for newly elected MPs on law-making. Secret ballot voting to prevent party whip overrides.</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">7</div>
+      <div class="rec-content">
+        <div class="rec-sector">Youth Representation</div>
+        <div class="rec-text">Ensure mandatory youth participation in proportional representation seats. Increase youth presence in parliament through constitutional provisions.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-dark">Judiciary</div>
+
+    <div class="rec-item">
+      <div class="rec-num">8</div>
+      <div class="rec-content">
+        <div class="rec-sector">Supreme Court</div>
+        <div class="rec-text">Address the massive backlog of 148,000+ pending cases (28,000+ at the Supreme Court alone). Implement structural reforms to reduce excessive politicization. End the practice of selecting cases through "bench setting" by the Chief Justice.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-dark">Education</div>
+
+    <div class="rec-item">
+      <div class="rec-num gold">9</div>
+      <div class="rec-content">
+        <div class="rec-sector">Education</div>
+        <div class="rec-text">Make education policy that connects learning to Nepal's resources and livelihood. Make classes 1–10 free of cost. Eliminate political interference from universities — the PM should no longer be Chancellor of public universities.</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num gold">10</div>
+      <div class="rec-content">
+        <div class="rec-sector">Education</div>
+        <div class="rec-text">Introduce entrepreneurship and practical skills in the curriculum. Link education with technology — digitalize the education sector. Establish research centers in every province. Remove student unions from universities; allow only research-focused academic unions.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="badge badge-dark">Health</div>
+
+    <div class="rec-item">
+      <div class="rec-num">11</div>
+      <div class="rec-content">
+        <div class="rec-sector">Health</div>
+        <div class="rec-text">Make health insurance mandatory for all. Ensure government hospitals in all local levels have minimum resources (staff, medicine, equipment). Implement telemedicine to connect rural citizens with specialist doctors. Create digital health records systems.</div>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">12</div>
+      <div class="rec-content">
+        <div class="rec-sector">Health</div>
+        <div class="rec-text">Prohibit public hospital doctors from working in private hospitals during official hours. Make medicines affordable and ensure transparent distribution. Include poor and marginalized families in mandatory health insurance with government support.</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:18px;">
+      <p><strong>Commission Conclusion:</strong> The events of Bhadra 23 and 24, 2082 were a direct consequence of entrenched misgovernance, corruption, and political dysfunction. The Commission urges the Government of Nepal to implement the recommended reforms not merely as a response to this crisis — but as a long-overdue commitment to the Nepali people, especially its youth generation.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div><span>Nepal Inquiry Commission Report</span> · 2082 BS</div>
+  <div style="margin-top:6px;">Government of Nepal · Official Document · Translated from Nepali</div>
+  <div style="margin-top:6px;">907 pages · Presented to Government: 2082 Falgun</div>
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    const btns = document.querySelectorAll('.nav-btn');
+    const map = { preface:0, background:1, commission:2, events:3, casualties:4, evidence:5, provinces:6, findings:7, recommendations:8 };
+    btns[map[id]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleAcc(header) {
+    const body = header.nextElementSibling;
+    const isOpen = header.classList.contains('open');
+    document.querySelectorAll('.acc-header.open').forEach(h => {
+      h.classList.remove('open');
+      h.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      header.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  // Animate progress bars when section becomes visible
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.progress-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => el.style.width = w, 300);
+    });
+  });
+</script>
+</body>
+</html>
